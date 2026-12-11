@@ -26,6 +26,7 @@
 - 推荐学习路径：按依赖关系排序，前面的标准是后面的基础
 - 15 道自测题：即时判分 + 逐题解析 + 历史最高分
 - 掌握进度：每个标准可标记「已掌握」，保存在 localStorage
+- **中 / 英双语**：右上角切换，全站文案与代码注释即时互译，选择自动记忆；Markdown 文档另附英文版
 
 ## 目录结构
 
@@ -33,14 +34,23 @@
 .
 ├── index.html              入口
 ├── assets
-│   ├── data.js             14 个标准的结构化数据（内容都在这里）
-│   ├── app.js              路由与渲染，hash 路由，无框架
-│   └── style.css
+│   ├── data.js             14 个标准的结构化数据（内容都在这里，无需改动）
+│   ├── app.js              路由与渲染，hash 路由，无框架；输出经 T() 翻译
+│   ├── style.css
+│   ├── i18n.js             语言状态与切换（localStorage: erc-lang）
+│   ├── i18n-ui.js          界面文案词典
+│   ├── i18n-content.js     内容词典（场景/标准/面试/测验）
+│   └── i18n-code.js        代码注释与补充词典
 └── docs
-    └── eip-standards.md    Markdown 版整理文档（约 600 行）
+    ├── eip-standards.md        Markdown 中文文档（约 600 行）
+    └── eip-standards.en.md     Markdown 英文文档
 ```
 
-想改内容只动 `assets/data.js`，渲染层不用管。
+想改内容只动 `assets/data.js`，渲染层不用管。新增中文文案时，中文原文即为词典 key，在对应的 `i18n-*.js` 补英文即可；漏补的 key 会自动回退中文，不会报错。
+
+## 中 / 英双语
+
+右上角 `EN / 中` 按钮切换全站语言，所有界面、标准详解、场景、测验与代码注释均支持互译。语言选择保存在 `localStorage['erc-lang']`，刷新后自动沿用。切换后进度（已掌握标准、测验最高分）不受影响。文档页提供中英两版 Markdown 的下载与在线查看。
 
 ## 本地运行
 
