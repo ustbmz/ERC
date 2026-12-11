@@ -59,7 +59,7 @@
       try { localStorage.setItem(KEY, l); } catch (e) {}
       document.documentElement.lang = (l === 'zh' ? 'zh-CN' : 'en');
       var btn = document.getElementById('langBtn');
-      if (btn) btn.textContent = (l === 'zh' ? 'EN' : '中');
+      if (btn) btn.textContent = (l === 'zh' ? 'EN' : '中文');
       applyStatic(document);
       listeners.forEach(function (fn) { try { fn(l); } catch (e) {} });
     },
@@ -71,7 +71,7 @@
 
   function initStatic() {
     var btn = document.getElementById('langBtn');
-    if (btn) { btn.textContent = (lang === 'zh' ? 'EN' : '中'); btn.addEventListener('click', function () { I.toggle(); }); }
+    if (btn) { btn.textContent = (lang === 'zh' ? 'EN' : '中文'); btn.addEventListener('click', function () { I.toggle(); }); }
     applyStatic(document);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initStatic);
