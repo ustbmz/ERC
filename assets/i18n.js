@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
   var KEY = 'erc-lang';
-  var lang = 'zh';
+  var lang = 'en';
   try { var s = localStorage.getItem(KEY); if (s === 'zh' || s === 'en') lang = s; } catch (e) {}
   var listeners = [];
 
